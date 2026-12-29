@@ -5,6 +5,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Maquinaria de Fabricación",
@@ -17,6 +18,7 @@ export default async function FabricationPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   const c = content[locale];
 

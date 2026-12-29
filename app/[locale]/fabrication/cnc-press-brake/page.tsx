@@ -5,6 +5,7 @@ import { HeroScroll } from "@/app/[locale]/fabrication/fiber-laser-cutting-machi
 import { ControllerComparison } from "./ControllerComparison";
 import { PressBrakeModelBrowser } from "./PressBrakeModelBrowser";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Plegadora CNC",
@@ -36,6 +37,7 @@ export default async function CncPrakeePage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   return (
     <>

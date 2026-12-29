@@ -8,6 +8,7 @@ import { GenericQuoteForm } from "@/components/product/GenericQuoteForm";
 import { GenericFaqAccordion } from "@/components/product/GenericFaqAccordion";
 import { GenericStickyBar } from "@/components/product/GenericStickyBar";
 import { PanelHeroCarousel } from "./PanelHeroCarousel";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "VTM-P — Paneladora CNC por Succión",
@@ -60,6 +61,7 @@ const RELATED = [
 ];
 
 export default async function PanelBenderPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
   await params;
 
   return (

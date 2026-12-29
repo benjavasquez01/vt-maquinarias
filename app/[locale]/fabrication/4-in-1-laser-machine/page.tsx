@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/product/ProductPageTemplate";
 import { WeldingModelBrowser } from "./WeldingModelBrowser";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Máquina Láser 4 en 1 — Láser de Fibra VTM-4W",
@@ -15,6 +16,7 @@ export default async function FourInOneLaserPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   return (
     <ProductPageTemplate data={content[locale]} hideModes hideSpecs hideConfigure>

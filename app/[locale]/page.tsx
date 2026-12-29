@@ -11,6 +11,8 @@ import { TrustBarStats } from "@/components/home/TrustBarStats";
 import { PinnedFeatureSection } from "@/components/home/PinnedFeatureSection";
 import { HomepageHeroScroll } from "@/components/home/HomepageHeroScroll";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
+import { setRequestLocale } from "next-intl/server";
+import { use } from "react";
 
 const FEATURE_IMAGES = [
   { key: "precision" as const, image: "/images/homepage-feature-precision.jpg.webp", imageAlt: "Laser cutting machine creating precise sparks on metal" },
@@ -37,7 +39,12 @@ const BLOG_KEYS = ["fabtech", "p1", "p2"] as const;
 
 const TESTIMONIAL_KEYS = ["t1", "t2", "t3"] as const;
 
-export default function HomePage() {
+export default function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations("home");
 
   const featureBlocks = FEATURE_IMAGES.map(({ key, image, imageAlt, reverse }) => ({

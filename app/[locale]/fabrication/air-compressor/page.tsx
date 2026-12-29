@@ -8,6 +8,7 @@ import { GenericQuoteForm } from "@/components/product/GenericQuoteForm";
 import { GenericFaqAccordion } from "@/components/product/GenericFaqAccordion";
 import { GenericStickyBar } from "@/components/product/GenericStickyBar";
 import { AirHeroCarousel } from "./AirHeroCarousel";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "VTM-AIR — Compresor de Tornillo Integrado 16 bar",
@@ -66,6 +67,7 @@ const RELATED = [
 ];
 
 export default async function AirCompressorPage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
   await params;
 
   return (

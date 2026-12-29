@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
 import { ToolingSection } from "./ToolingSection";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Herramientas para Plegadoras — Punzones y Matrices",
@@ -14,6 +15,7 @@ export default async function HerramientasPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
 
   return (

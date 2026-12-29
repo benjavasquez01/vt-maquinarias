@@ -3,6 +3,7 @@ import { QuoteForm } from "@/components/quote/QuoteForm";
 import { Link } from "@/lib/navigation";
 import type { Metadata } from "next";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Request a Quote",
@@ -15,6 +16,7 @@ export default async function QuotePage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   const c = content[locale];
 

@@ -3,6 +3,7 @@ import { ProductPageTemplate } from "@/components/product/ProductPageTemplate";
 import { TubeModelBrowser } from "./TubeModelBrowser";
 import { TubeHeroScroll } from "./TubeHeroScroll";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Máquina de Corte Láser de Fibra para Tubo — Serie VTM Tube",
@@ -14,6 +15,7 @@ export default async function FiberLaserTubePage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   const c = content[locale];
 

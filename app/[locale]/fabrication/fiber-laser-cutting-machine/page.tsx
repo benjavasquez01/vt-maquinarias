@@ -10,6 +10,7 @@ import { QuoteForm } from "./QuoteForm";
 import { ModelBrowserWithSpecs } from "./ModelBrowserWithSpecs";
 import { HeroScroll } from "./HeroScroll";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Máquina de Corte Láser de Fibra para Plancha — Serie VTM-A / VTM-Pro",
@@ -22,6 +23,7 @@ export default async function FiberLaserPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   const c = content[locale];
 

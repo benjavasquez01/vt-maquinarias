@@ -1,20 +1,17 @@
 import type { MetadataRoute } from "next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://vtmaquinarias.cl";
-const LOCALES = ["en", "es"];
-
+// Single-locale site with localePrefix "never": URLs carry no /en or /es prefix.
+// Listing prefixed URLs sent crawlers to redirects and 404s that each ran a server function.
 function makeUrls(path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]) {
-  return LOCALES.map((locale) => ({
-    url: `${BASE_URL}/${locale}${path}`,
-    lastModified: new Date(),
-    changeFrequency,
-    priority,
-    alternates: {
-      languages: Object.fromEntries(
-        LOCALES.map((l) => [l === "en" ? "en-US" : "es-US", `${BASE_URL}/${l}${path}`])
-      ),
+  return [
+    {
+      url: `${BASE_URL}${path || "/"}`,
+      lastModified: new Date(),
+      changeFrequency,
+      priority,
     },
-  }));
+  ];
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -22,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1.0, freq: "weekly" as const },
     { path: "/fabrication", priority: 0.8, freq: "monthly" as const },
     { path: "/fabrication/fiber-laser-cutting-machine", priority: 0.9, freq: "monthly" as const },
-    { path: "/fabrication/laser-welding-machine", priority: 0.9, freq: "monthly" as const },
+    { path: "/fabrication/4-in-1-laser-machine", priority: 0.9, freq: "monthly" as const },
     { path: "/fabrication/laser-cleaning-machine", priority: 0.9, freq: "monthly" as const },
     { path: "/fabrication/cnc-press-brake", priority: 0.9, freq: "monthly" as const },
     { path: "/fabrication/herramientas", priority: 0.7, freq: "monthly" as const },
