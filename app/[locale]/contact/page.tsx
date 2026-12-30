@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import type { Metadata } from "next";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -15,6 +16,7 @@ export default async function ContactPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   const c = content[locale];
 

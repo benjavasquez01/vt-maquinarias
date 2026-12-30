@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
+import { use } from "react";
 
 export const metadata: Metadata = {
   title: "Términos de Servicio",
@@ -59,7 +61,12 @@ const SECTIONS = [
   },
 ];
 
-export default function TermsOfServicePage() {
+export default function TermsOfServicePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale(use(params).locale);
   return (
     <div className="bg-white">
       <div className="max-w-screen-md mx-auto px-6 py-32">

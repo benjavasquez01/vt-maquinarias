@@ -4,6 +4,8 @@ import { Link } from "@/lib/navigation";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Tag } from "@/components/ui/Tag";
 import { NewsletterForm } from "@/components/blog/NewsletterForm";
+import { setRequestLocale } from "next-intl/server";
+import { use } from "react";
 
 export const metadata: Metadata = {
   title: "Blog — Guías Técnicas para Maestranzas y Talleres Metalmecánicos",
@@ -77,7 +79,12 @@ const POSTS = [
 
 const CATEGORIES = ["Todos", "Guía de Compra", "Guía Técnica", "Caso de Estudio", "Noticias del Sector"];
 
-export default function BlogPage() {
+export default function BlogPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale(use(params).locale);
   return (
     <>
       {/* Hero */}

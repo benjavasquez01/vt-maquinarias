@@ -11,6 +11,7 @@ import { GenericStickyBar } from "@/components/product/GenericStickyBar";
 import { ROICalculator } from "@/components/product/ROICalculator";
 import { AnimatedComparisonTable } from "@/components/product/AnimatedComparisonTable";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Brazo Soldador Industrial",
@@ -28,6 +29,7 @@ export default async function IndustrialWeldingArmPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   const c = content[locale];
 

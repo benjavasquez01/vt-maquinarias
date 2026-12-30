@@ -12,6 +12,7 @@ import { ROICalculator } from "@/components/product/ROICalculator";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { StaggerChildren } from "@/components/ui/StaggerChildren";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Brazo Soldador Láser Colaborativo (Cobot)",
@@ -29,6 +30,7 @@ export default async function CollaborativeWeldingArmPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   const c = content[locale];
 

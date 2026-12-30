@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/product/ProductPageTemplate";
 import { SheetTubeModelBrowser } from "./SheetTubeModelBrowser";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Máquina de Corte Láser Combinada Plancha y Tubo — Serie VTM-ST",
@@ -15,6 +16,7 @@ export default async function SheetTubeLaserPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   return (
     <ProductPageTemplate data={content[locale]} hideSpecs hideConfigure>

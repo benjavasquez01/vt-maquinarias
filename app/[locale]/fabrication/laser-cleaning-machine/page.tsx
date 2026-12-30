@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ProductPageTemplate } from "@/components/product/ProductPageTemplate";
 import { CleaningModelBrowser } from "./CleaningModelBrowser";
 import { content } from "./content";
+import { setRequestLocale } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Máquina de Limpieza Láser",
@@ -15,6 +16,7 @@ export default async function LaserCleaningPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  setRequestLocale((await params).locale);
   const { locale } = (await params) as { locale: "en" | "es" };
   return (
     <ProductPageTemplate data={content[locale]} hideSpecs hideConfigure>

@@ -4,6 +4,7 @@ import { Link } from "@/lib/navigation";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Tag } from "@/components/ui/Tag";
 import { Button } from "@/components/ui/Button";
+import { setRequestLocale } from "next-intl/server";
 
 // Static post data — replace with Sanity fetch once CMS is populated
 const POSTS: Record<string, {
@@ -584,6 +585,10 @@ function absoluteImageUrl(imageId: string, width: number): string {
     : `https://images.unsplash.com/photo-${imageId}?w=${width}&q=80`;
 }
 
+export function generateStaticParams() {
+  return Object.keys(POSTS_ES_CL).map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; locale: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = POSTS_ES_CL[slug] ?? DEFAULT_POST;
@@ -599,6 +604,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string; locale: string }> }) {
+  setRequestLocale((await params).locale);
   const { slug } = await params;
   const post = POSTS_ES_CL[slug] ?? DEFAULT_POST;
 
